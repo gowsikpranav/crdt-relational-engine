@@ -1,0 +1,458 @@
+{
+  "score": {
+    "axes": {
+      "convergence": true,
+      "uniqueness:users.email": true,
+      "fk": true,
+      "cell-level:u1": true,
+      "order-invariance": true,
+      "randomized": true
+    },
+    "weighted_score": 1.0,
+    "max": 1.0
+  },
+  "scenarios": [
+    {
+      "scenario": "reference",
+      "duration_ms": 15.371799934655428,
+      "snapshot_hashes": {
+        "A": "09678477344fce12346e288178e6f9c28db45a59f3875ef1e7b4fa877fdb2484",
+        "B": "09678477344fce12346e288178e6f9c28db45a59f3875ef1e7b4fa877fdb2484",
+        "C": "09678477344fce12346e288178e6f9c28db45a59f3875ef1e7b4fa877fdb2484"
+      },
+      "state_sample": {
+        "orders": [
+          {
+            "id": "o1",
+            "status": "pending",
+            "total_cents": 1200,
+            "user_id": "u1"
+          }
+        ],
+        "users": [
+          {
+            "id": "u2",
+            "email": "bob@x.com",
+            "name": "Bob"
+          },
+          {
+            "id": "u3",
+            "email": "alice@x.com",
+            "name": "Alice2"
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "name": "convergence",
+          "passed": true,
+          "detail": "all peers agree on hash 09678477344f\u2026"
+        },
+        {
+          "name": "uniqueness:users.email",
+          "passed": true,
+          "detail": "2 live emails, all distinct"
+        },
+        {
+          "name": "fk:tombstone",
+          "passed": true,
+          "detail": "o1={'id': 'o1', 'status': 'pending', 'total_cents': 1200, 'user_id': 'u1'}, live_user_ids=['u2', 'u3']"
+        },
+        {
+          "name": "cell-level:u1",
+          "passed": true,
+          "detail": "u1 absent (cascade) \u2014 vacuously preserved"
+        }
+      ]
+    },
+    {
+      "scenario": "chaos:seed=1",
+      "duration_ms": 4.097800003364682,
+      "snapshot_hashes": {
+        "A": "09678477344fce12346e288178e6f9c28db45a59f3875ef1e7b4fa877fdb2484",
+        "B": "09678477344fce12346e288178e6f9c28db45a59f3875ef1e7b4fa877fdb2484",
+        "C": "09678477344fce12346e288178e6f9c28db45a59f3875ef1e7b4fa877fdb2484"
+      },
+      "state_sample": {
+        "orders": [
+          {
+            "id": "o1",
+            "status": "pending",
+            "total_cents": 1200,
+            "user_id": "u1"
+          }
+        ],
+        "users": [
+          {
+            "id": "u2",
+            "email": "bob@x.com",
+            "name": "Bob"
+          },
+          {
+            "id": "u3",
+            "email": "alice@x.com",
+            "name": "Alice2"
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "name": "convergence",
+          "passed": true,
+          "detail": "all peers agree on hash 09678477344f\u2026"
+        },
+        {
+          "name": "order-invariance",
+          "passed": true,
+          "detail": "first canonical hash seed=1"
+        }
+      ]
+    },
+    {
+      "scenario": "chaos:seed=2",
+      "duration_ms": 2.814200008288026,
+      "snapshot_hashes": {
+        "A": "09678477344fce12346e288178e6f9c28db45a59f3875ef1e7b4fa877fdb2484",
+        "B": "09678477344fce12346e288178e6f9c28db45a59f3875ef1e7b4fa877fdb2484",
+        "C": "09678477344fce12346e288178e6f9c28db45a59f3875ef1e7b4fa877fdb2484"
+      },
+      "state_sample": {
+        "orders": [
+          {
+            "id": "o1",
+            "status": "pending",
+            "total_cents": 1200,
+            "user_id": "u1"
+          }
+        ],
+        "users": [
+          {
+            "id": "u2",
+            "email": "bob@x.com",
+            "name": "Bob"
+          },
+          {
+            "id": "u3",
+            "email": "alice@x.com",
+            "name": "Alice2"
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "name": "convergence",
+          "passed": true,
+          "detail": "all peers agree on hash 09678477344f\u2026"
+        },
+        {
+          "name": "order-invariance",
+          "passed": true,
+          "detail": "seed=2 matches canonical"
+        }
+      ]
+    },
+    {
+      "scenario": "chaos:seed=3",
+      "duration_ms": 3.4124000230804086,
+      "snapshot_hashes": {
+        "A": "09678477344fce12346e288178e6f9c28db45a59f3875ef1e7b4fa877fdb2484",
+        "B": "09678477344fce12346e288178e6f9c28db45a59f3875ef1e7b4fa877fdb2484",
+        "C": "09678477344fce12346e288178e6f9c28db45a59f3875ef1e7b4fa877fdb2484"
+      },
+      "state_sample": {
+        "orders": [
+          {
+            "id": "o1",
+            "status": "pending",
+            "total_cents": 1200,
+            "user_id": "u1"
+          }
+        ],
+        "users": [
+          {
+            "id": "u2",
+            "email": "bob@x.com",
+            "name": "Bob"
+          },
+          {
+            "id": "u3",
+            "email": "alice@x.com",
+            "name": "Alice2"
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "name": "convergence",
+          "passed": true,
+          "detail": "all peers agree on hash 09678477344f\u2026"
+        },
+        {
+          "name": "order-invariance",
+          "passed": true,
+          "detail": "seed=3 matches canonical"
+        }
+      ]
+    },
+    {
+      "scenario": "chaos:seed=5",
+      "duration_ms": 2.899400074966252,
+      "snapshot_hashes": {
+        "A": "09678477344fce12346e288178e6f9c28db45a59f3875ef1e7b4fa877fdb2484",
+        "B": "09678477344fce12346e288178e6f9c28db45a59f3875ef1e7b4fa877fdb2484",
+        "C": "09678477344fce12346e288178e6f9c28db45a59f3875ef1e7b4fa877fdb2484"
+      },
+      "state_sample": {
+        "orders": [
+          {
+            "id": "o1",
+            "status": "pending",
+            "total_cents": 1200,
+            "user_id": "u1"
+          }
+        ],
+        "users": [
+          {
+            "id": "u2",
+            "email": "bob@x.com",
+            "name": "Bob"
+          },
+          {
+            "id": "u3",
+            "email": "alice@x.com",
+            "name": "Alice2"
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "name": "convergence",
+          "passed": true,
+          "detail": "all peers agree on hash 09678477344f\u2026"
+        },
+        {
+          "name": "order-invariance",
+          "passed": true,
+          "detail": "seed=5 matches canonical"
+        }
+      ]
+    },
+    {
+      "scenario": "chaos:seed=8",
+      "duration_ms": 3.2876000041142106,
+      "snapshot_hashes": {
+        "A": "09678477344fce12346e288178e6f9c28db45a59f3875ef1e7b4fa877fdb2484",
+        "B": "09678477344fce12346e288178e6f9c28db45a59f3875ef1e7b4fa877fdb2484",
+        "C": "09678477344fce12346e288178e6f9c28db45a59f3875ef1e7b4fa877fdb2484"
+      },
+      "state_sample": {
+        "orders": [
+          {
+            "id": "o1",
+            "status": "pending",
+            "total_cents": 1200,
+            "user_id": "u1"
+          }
+        ],
+        "users": [
+          {
+            "id": "u2",
+            "email": "bob@x.com",
+            "name": "Bob"
+          },
+          {
+            "id": "u3",
+            "email": "alice@x.com",
+            "name": "Alice2"
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "name": "convergence",
+          "passed": true,
+          "detail": "all peers agree on hash 09678477344f\u2026"
+        },
+        {
+          "name": "order-invariance",
+          "passed": true,
+          "detail": "seed=8 matches canonical"
+        }
+      ]
+    },
+    {
+      "scenario": "randomized:seed=9999:peers=5:ops=150",
+      "duration_ms": 105.65920011140406,
+      "snapshot_hashes": {
+        "P0": "a93fe72b186892b6444c56511228beb78bd4d3b92cfaa58e73250d0a6a2654b6",
+        "P1": "a93fe72b186892b6444c56511228beb78bd4d3b92cfaa58e73250d0a6a2654b6",
+        "P2": "a93fe72b186892b6444c56511228beb78bd4d3b92cfaa58e73250d0a6a2654b6",
+        "P3": "a93fe72b186892b6444c56511228beb78bd4d3b92cfaa58e73250d0a6a2654b6",
+        "P4": "a93fe72b186892b6444c56511228beb78bd4d3b92cfaa58e73250d0a6a2654b6"
+      },
+      "state_sample": {
+        "orders": [],
+        "users": [
+          {
+            "id": "u0",
+            "email": "e79104@x.com",
+            "name": "name-292"
+          },
+          {
+            "id": "u1",
+            "email": "e575292@x.com",
+            "name": "name-4040"
+          },
+          {
+            "id": "u10",
+            "email": "e830783@x.com",
+            "name": "name-223"
+          },
+          {
+            "id": "u13",
+            "email": "e767482@x.com",
+            "name": "name-7541"
+          },
+          {
+            "id": "u14",
+            "email": "e99675@x.com",
+            "name": "name-93"
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "name": "convergence",
+          "passed": true,
+          "detail": "all peers agree on hash a93fe72b1868\u2026"
+        },
+        {
+          "name": "uniqueness:users.email",
+          "passed": true,
+          "detail": "49 live emails, all distinct"
+        },
+        {
+          "name": "idempotent-sync",
+          "passed": true,
+          "detail": "second sync pass left state unchanged"
+        }
+      ]
+    },
+    {
+      "scenario": "randomized:seed=31415:peers=5:ops=150",
+      "duration_ms": 117.614799994044,
+      "snapshot_hashes": {
+        "P0": "2782efe3a37e6def574b86331206244c9ae252606b11100fa975aa906c9ebabc",
+        "P1": "2782efe3a37e6def574b86331206244c9ae252606b11100fa975aa906c9ebabc",
+        "P2": "2782efe3a37e6def574b86331206244c9ae252606b11100fa975aa906c9ebabc",
+        "P3": "2782efe3a37e6def574b86331206244c9ae252606b11100fa975aa906c9ebabc",
+        "P4": "2782efe3a37e6def574b86331206244c9ae252606b11100fa975aa906c9ebabc"
+      },
+      "state_sample": {
+        "orders": [],
+        "users": [
+          {
+            "id": "u10",
+            "email": "e601327@x.com",
+            "name": "name-964"
+          },
+          {
+            "id": "u11",
+            "email": "carol@x.com",
+            "name": "name-28788"
+          },
+          {
+            "id": "u13",
+            "email": "e93108@x.com",
+            "name": "name-38263"
+          },
+          {
+            "id": "u15",
+            "email": "alice@x.com",
+            "name": "name-51695"
+          },
+          {
+            "id": "u16",
+            "email": "e56523@x.com",
+            "name": "name-41"
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "name": "convergence",
+          "passed": true,
+          "detail": "all peers agree on hash 2782efe3a37e\u2026"
+        },
+        {
+          "name": "uniqueness:users.email",
+          "passed": true,
+          "detail": "57 live emails, all distinct"
+        },
+        {
+          "name": "idempotent-sync",
+          "passed": true,
+          "detail": "second sync pass left state unchanged"
+        }
+      ]
+    },
+    {
+      "scenario": "randomized:seed=27182:peers=5:ops=150",
+      "duration_ms": 117.49920004513115,
+      "snapshot_hashes": {
+        "P0": "87ff16ed869f772f28377222e5c58e0c85f613c5ab2ecddfb1266a74d9d7e058",
+        "P1": "87ff16ed869f772f28377222e5c58e0c85f613c5ab2ecddfb1266a74d9d7e058",
+        "P2": "87ff16ed869f772f28377222e5c58e0c85f613c5ab2ecddfb1266a74d9d7e058",
+        "P3": "87ff16ed869f772f28377222e5c58e0c85f613c5ab2ecddfb1266a74d9d7e058",
+        "P4": "87ff16ed869f772f28377222e5c58e0c85f613c5ab2ecddfb1266a74d9d7e058"
+      },
+      "state_sample": {
+        "orders": [],
+        "users": [
+          {
+            "id": "u0",
+            "email": "e64897@x.com",
+            "name": "name-62795"
+          },
+          {
+            "id": "u1",
+            "email": "e77381@x.com",
+            "name": "name-37571"
+          },
+          {
+            "id": "u10",
+            "email": "e9147@x.com",
+            "name": "name-265"
+          },
+          {
+            "id": "u11",
+            "email": "e45283@x.com",
+            "name": "name-793"
+          },
+          {
+            "id": "u12",
+            "email": "e177752@x.com",
+            "name": "name-397"
+          }
+        ]
+      },
+      "assertions": [
+        {
+          "name": "convergence",
+          "passed": true,
+          "detail": "all peers agree on hash 87ff16ed869f\u2026"
+        },
+        {
+          "name": "uniqueness:users.email",
+          "passed": true,
+          "detail": "59 live emails, all distinct"
+        },
+        {
+          "name": "idempotent-sync",
+          "passed": true,
+          "detail": "second sync pass left state unchanged"
+        }
+      ]
+    }
+  ]
+}

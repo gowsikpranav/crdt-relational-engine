@@ -1,0 +1,19 @@
+{
+  "name": "embedded-ts-crdt-db",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/tests/*.test.ts",
+    "self-check": "python Anvil-P-E/bench-p01-crdt/self_check.py --adapter adapters.myteam:Engine --fk-policy tombstone",
+    "self-check:quick": "python Anvil-P-E/bench-p01-crdt/self_check.py --adapter adapters.myteam:Engine --fk-policy tombstone --quick",
+    "benchmark": "python Anvil-P-E/bench-p01-crdt/run.py --adapter adapters.myteam:Engine --fk-policy tombstone --out report.json",
+    "benchmark:expected": "python Anvil-P-E/bench-p01-crdt/run.py --adapter adapters.myteam:Engine --fk-policy tombstone --randomized-seeds 9999 31415 27182 16180 11235 --rand-peers 5 --rand-ops 150 --out report.json",
+    "benchmark:quick": "python Anvil-P-E/bench-p01-crdt/run.py --adapter adapters.myteam:Engine --fk-policy tombstone --skip-randomized --out report.json"
+  },
+  "devDependencies": {
+    "@types/node": "^25.8.0",
+    "typescript": "^6.0.3"
+  }
+}

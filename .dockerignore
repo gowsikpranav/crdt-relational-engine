@@ -1,0 +1,6 @@
+node_modules
+Anvil-P-E/bench-p01-crdt/report.json
+**/__pycache__
+**/.pytest_cache
+**/*.log
+.git
